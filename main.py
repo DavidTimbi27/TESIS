@@ -441,5 +441,6 @@ async def classroom_updates(websocket: WebSocket) -> None:
 
 
 frontend_compilado = Path(__file__).parent / "frontend" / "dist"
-frontend_actual = frontend_compilado if frontend_compilado.is_dir() else Path(__file__).parent / "static"
-app.mount("/", StaticFiles(directory=frontend_actual, html=True), name="static")
+if not frontend_compilado.is_dir():
+    raise RuntimeError("No existe frontend/dist; ejecute npm ci && npm run build en frontend/")
+app.mount("/", StaticFiles(directory=frontend_compilado, html=True), name="react")

@@ -1,3 +1,5 @@
-# Pruebas
+﻿# Pruebas
 
-La prueba de integración exige PostgreSQL dedicado `gateway_test`. Arranque `docker compose up -d postgres` (la primera inicialización crea ese DB), instale `requirements.txt` y ejecute `pytest`. Puede indicarse otro destino seguro con `TEST_DATABASE_URL`. La prueba elimina y recrea las tablas de ese destino, por lo que no debe apuntar a la base de datos de uso normal.
+La suite requiere PostgreSQL dedicado cuyo nombre termine en `_test`; configura `TEST_DATABASE_URL` explícitamente y verifica que apunte a PostgreSQL. El fixture borra y recrea el esquema de esa base. Nunca uses la URL de desarrollo o producción.
+
+Instala herramientas con `pip install -r requirements-dev.txt`, inicia PostgreSQL con `docker compose up -d postgres`, establece `TEST_DATABASE_URL` con credenciales suministradas por entorno y ejecuta `python -m pytest`. Para cobertura usa el comando de `docs/COBERTURA_PRUEBAS.md`.

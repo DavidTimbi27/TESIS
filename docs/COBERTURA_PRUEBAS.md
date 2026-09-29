@@ -13,4 +13,4 @@ No se debe copiar `coverage.xml` ni el resumen al capítulo hasta registrar fech
 
 ## Resultado de esta revisión
 
-**Pendiente de medición contra PostgreSQL.** En este entorno el daemon Docker/PostgreSQL no fue accesible; por ello no hay porcentaje de cobertura defendible para reportar. Ejecutar `pytest` sin `TEST_DATABASE_URL` queda bloqueado a propósito y evita que la suite cree/borré tablas en una base elegida por defecto. El usuario verificó previamente sus fases contra PostgreSQL, pero esa ejecución no produce un artefacto de cobertura del estado actual.
+**Ejecución intentada, bloqueada por PostgreSQL inaccesible.** Con pytest 9.1.1 se recogieron 15 tests. Los 15 fallaron en el fixture autouse de inicialización porque no se pudo conectar al servidor PostgreSQL. Coverage imprimió 38% sobre código parcialmente importado antes del error; ese número **no es cobertura de una suite aprobada** y no debe citarse como resultado. Se requiere reejecutar en Docker/servidor PostgreSQL operativo. Ejecutar sin `TEST_DATABASE_URL` queda bloqueado a propósito y evita que la suite cree/borré tablas en una base elegida por defecto.

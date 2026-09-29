@@ -239,7 +239,7 @@ No se pudo ejecutar carga/pytest de backend/cobertura ni construir o iniciar con
 
 ### Segunda revisión crítica: riesgos pendientes
 
-1. **Escaneo Python parcial:** el escaneo que encontró pytest se hizo sobre `requirements.txt`. Falta escanear `requirements-dev.txt` completo después de actualizar pytest y fijar un lockfile reproducible; las imágenes base requieren escaneo CVE al disponer del daemon.
+1. **Dependencias Python sin lockfile:** `pip-audit -r requirements-dev.txt` pasó después de actualizar pytest, y npm audit no reportó advisories. Las dependencias Python aún usan rangos sin lockfile; las imágenes base requieren escaneo CVE cuando Docker esté operativo.
 2. **Perfil piloto sin ensayo real:** certificados, DNS, renovación TLS, redes/NAT, colisión de subred Docker, firewall/VLAN y restauración desde backup deben validarse en la infraestructura de destino. Nginx usa la IP fuente observada directamente; un balanceador requiere configuración de confianza explícita.
 3. **Hardware no conectado:** diagnóstico y modo real no se validaron contra un ZKTeco físico. El diagnóstico confirma lecturas básicas y no sustituye ensayo de firmware, sincronización continua ni pruebas de carga sobre equipo real.
 4. **SLO y capacidad desconocidos:** el objetivo interno <200 ms y el escalamiento a 200 usuarios no se consideran cumplidos hasta generar CSV Locust, JSON de latencias y datos de plataforma en staging. La regla de quiebre es operacional (3 intervalos); registre el criterio igual en todas las corridas.
@@ -251,3 +251,5 @@ No se pudo ejecutar carga/pytest de backend/cobertura ni construir o iniciar con
 Antes de retirar `static/` se creará una etiqueta Git verificable `frontend-legacy-v2.2.0` que conserva el árbol anterior. El cliente antiguo solo se retirará tras comprobar su contenido en esa etiqueta.
 
 **Punto de control:** la revisión de Fase 7 está documentada. No se inicia una Fase 8; las mediciones que requieren el stack del usuario quedan explícitamente pendientes.
+
+**Actualización de la comprobación de dependencias y cobertura:** después de actualizar pytest a 9.1.1 y agregar `httpx2` para Starlette TestClient, `pip-audit -r requirements-dev.txt` terminó sin vulnerabilidades conocidas; `npm audit` informó 0 advisories (240 paquetes en el árbol). La prueba de cobertura recogió 15 tests, pero los 15 fallaron al abrir conexión PostgreSQL; Coverage mostró 38% de ejecución parcial antes de los errores, que no constituye un resultado válido de cobertura.

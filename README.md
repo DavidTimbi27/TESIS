@@ -1,76 +1,26 @@
-# Gateway Biométrico - Simulación Backend
+﻿# Gateway biométrico — Universidad de Cuenca
 
-Proyecto de tesis: "Diseño e implementación de gateway e interfaz web para integrar centralmente dispositivos biométricos en posgrado" — backend de simulación.
+Backend FastAPI para integrar terminales biométricos ZKTeco, persistir marcaciones en PostgreSQL y presentar aulas, sesiones y alertas mediante cliente React.
 
-Contenido principal:
+## Inicio rápido (PowerShell)
 
-- `models.py` - Modelos SQLAlchemy: `Usuario`, `Aula`, `MarcacionesLog`.
-- `auth.py` - Autenticación con `PyJWT` (clave de desarrollo en `SECRET_KEY`).
-- `hardware_mock.py` - `ZKTecoMock`: servidor TCP en un hilo que recibe eventos JSON y llama a un handler.
-- `simulator.py` - Script orquestador que crea datos, expone endpoints FastAPI (simulados por `TestClient`) y ejecuta la línea de tiempo solicitada.
-- `requirements.txt` - Dependencias.
+1. Copie `.env.example` a `.env` y sustituya todos los valores `REEMPLAZAR` con secretos aleatorios. No versionar `.env`.
+2. Levante desarrollo con `docker compose up --build -d`.
+3. Cree el administrador con `python scripts/crear_admin.py` usando el mismo entorno de base de datos.
+4. Acceda a `http://localhost:8000`. El frontend React debe estar compilado en la imagen o con `cd frontend; npm ci; npm run build`.
 
-Cómo ejecutar (Windows / PowerShell):
+La primera cuenta se crea de forma interactiva. Las cuentas de demostración solo se generan cuando `APP_ENV=development`.
 
-1. Crear e instalar dependencias (recomendado en virtualenv):
+## Desarrollo y pruebas
 
-```bash
-python -m venv .venv
-.\.venv\Scripts\activate
-python -m pip install -r requirements.txt
-```
+- Backend: `python -m pip install -r requirements-dev.txt`, `ruff check .`, `mypy auth.py main.py models.py gateway scripts`.
+- Frontend: desde `frontend/`, `npm ci`, `npm run lint`, `npm test`, `npm run build`.
+- Pruebas backend: asigne `TEST_DATABASE_URL` a una base PostgreSQL dedicada cuyo nombre termine en `_test`; la suite recrea sus tablas. Consulte `tests/README.md` y `docs/COBERTURA_PRUEBAS.md`.
+- Datos SQLite legados: `python scripts/migrar_sqlite_postgres.py --origen tesis.db`.
+- CLI de simulación: `python -m gateway.simulador --help`.
 
-2. Ejecutar la simulación:
+## Operación
 
-```bash
-python simulator.py
-```
+La guía de despliegue, mediciones, TLS, VLAN/ACL y activación segura de terminales físicos está en [docs/GUIA_OPERACION.md](docs/GUIA_OPERACION.md). `docker-compose.prod.yml` es una topología piloto con Nginx TLS, PostgreSQL sin puerto publicado y secretos externos.
 
-Qué hace la simulación:
-
-- Población inicial de usuarios (`ADMIN`, `DOCENTE`, `LIMPIEZA`) y `Aula 101`.
-- Genera token JWT (usando `PyJWT`) para la Sra. Rosa (rol `LIMPIEZA`) e imprime el token.
-- Simula eventos de huella enviando JSONs al `ZKTecoMock` por TCP; el mock corre en un hilo separado para no bloquear el proceso principal.
-- Actualiza la base de datos (SQLite `tesis.db`) con entradas y salidas en `marcaciones_log`.
-- Simula una petición HTTP protegida por JWT para iniciar limpieza (endpoint `/aulas/{aula_id}/start_cleaning`).
-- Muestra una alerta cuando un `pin` no registrado intenta marcar.
-
-Endpoints REST incluidos (simulados con `TestClient` dentro de `simulator.py`):
-
-- `GET /usuarios` - Lista usuarios.
-- `GET /aulas` - Lista aulas.
-- `GET /marcaciones` - Lista marcaciones registradas.
-- `POST /aulas/{aula_id}/start_cleaning` - Marca un aula como `EN_LIMPIEZA` (requiere token JWT con rol `LIMPIEZA`).
-
-Notas de seguridad y producción:
-
-- `auth.py` usa una `SECRET_KEY` fija para desarrollo. En producción usar un secreto seguro, rotación de claves y HTTPS.
-- Los tokens se verifican con `PyJWT` (HS256). En producción, considere usar claves más largas y algoritmos apropiados.
-- La implementación del `ZKTecoMock` emula TCP y hilos para facilitar pruebas sin hardware. El handler de eventos puede adaptarse para enviar mensajes por WebSocket o almacenar en una cola.
-
-Hilos y simulación del hardware:
-
-- `ZKTecoMock` crea un socket TCP que corre en un hilo daemon. Cada conexión entrante se procesa y desencadena el `event_handler` en su propio hilo corto — esto imita cómo un dispositivo físico enviaría eventos de red al gateway sin bloquear la ejecución principal del servidor.
-
-Si deseas, puedo:
-
-- Añadir endpoints CRUD completos para usuarios y aulas.
-- Proteger los endpoints con dependencias role-based más formales.
-- Implementar WebSocket broadcast para notificar al frontend en tiempo real.
-
-## Interfaz web
-
-La interfaz responsive para administrador, docente y personal de limpieza se
-sirve con FastAPI y usa los mismos modelos SQLite existentes.
-
-```bash
-"C:\Users\User\AppData\Local\Programs\Python\Python312\python.exe" -m uvicorn main:app --reload
-```
-
-Abra `http://127.0.0.1:8000`. Los botones **Admin**, **Docente** y
-**Limpieza** del dashboard permiten revisar cada experiencia. Las acciones de
-limpieza actualizan el estado correspondiente en `tesis.db`.
-
-## Implementación vigente
-
-El backend vigente usa PostgreSQL y Alembic; la guía de Compose, CLI del simulador y migración desde SQLite está en [docs/GUIA_OPERACION.md](docs/GUIA_OPERACION.md). Las instrucciones anteriores de SQLite y `simulator.py` describen el prototipo histórico.
+El frontend legado fue retirado tras guardarse en la etiqueta Git `frontend-legacy-v2.2.0`.
