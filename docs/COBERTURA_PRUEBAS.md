@@ -13,4 +13,4 @@ No se debe copiar `coverage.xml` ni el resumen al capítulo hasta registrar fech
 
 ## Resultado de esta revisión
 
-**Ejecución intentada, bloqueada por PostgreSQL inaccesible.** Con pytest 9.1.1 se recogieron 15 tests. Los 15 fallaron en el fixture autouse de inicialización porque no se pudo conectar al servidor PostgreSQL. Coverage imprimió 38% sobre código parcialmente importado antes del error; ese número **no es cobertura de una suite aprobada** y no debe citarse como resultado. Se requiere reejecutar en Docker/servidor PostgreSQL operativo. Ejecutar sin `TEST_DATABASE_URL` queda bloqueado a propósito y evita que la suite cree/borré tablas en una base elegida por defecto.
+**Resultado medido:** pytest 9.1.1 — **15 passed** contra PostgreSQL `gateway_test`; cobertura total **51%** (1.455 sentencias, 720 no cubiertas). Resolutor de clase: 83%; pipeline de marcaciones: 81%; API v1: 46%; aplicación principal: 31%. Los resultados completos están en `coverage.xml` (local, ignorado por Git) y se pueden regenerar con el comando anterior. El porcentaje global no cubre Dockerfile/Compose ni código JavaScript; las pruebas React están reportadas por separado.

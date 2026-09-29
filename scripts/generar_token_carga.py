@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-from auth import generate_jwt
-from gateway.base_datos import SessionLocal
-from models import UsuarioSistema
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from auth import generate_jwt  # noqa: E402
+from gateway.base_datos import SessionLocal  # noqa: E402
+from models import UsuarioSistema  # noqa: E402
 
 
 def main() -> None:

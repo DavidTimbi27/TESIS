@@ -1,0 +1,60 @@
+{
+  "generado_utc": "2026-09-29T02:38:52.197767+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "muestras": 50,
+  "calentamiento_descartado": 5,
+  "objetivo_api_ms": 200,
+  "resultados_api": {
+    "salud_api_postgres": {
+      "round_trip": {
+        "n": 50,
+        "media_ms": 3.617,
+        "p50_ms": 2.883,
+        "p95_ms": 3.501,
+        "p99_ms": 36.707,
+        "max_ms": 36.707
+      },
+      "procesamiento_api": {
+        "n": 50,
+        "media_ms": 2.07,
+        "p50_ms": 1.376,
+        "p95_ms": 1.668,
+        "p99_ms": 34.547,
+        "max_ms": 34.547
+      },
+      "errores": 0
+    },
+    "ocupacion_protegida": {
+      "round_trip": {
+        "n": 50,
+        "media_ms": 5.152,
+        "p50_ms": 5.091,
+        "p95_ms": 5.757,
+        "p99_ms": 5.933,
+        "max_ms": 5.933
+      },
+      "procesamiento_api": {
+        "n": 50,
+        "media_ms": 3.517,
+        "p50_ms": 3.468,
+        "p95_ms": 3.903,
+        "p99_ms": 4.265,
+        "max_ms": 4.265
+      },
+      "errores": 0
+    }
+  },
+  "sincronizacion_simulador_a_api": {
+    "n": 10,
+    "media_ms": 17.496,
+    "p50_ms": 15.555,
+    "p95_ms": 30.34,
+    "p99_ms": 30.34,
+    "max_ms": 30.34
+  },
+  "notas": [
+    "X-API-Time-Ms mide el procesamiento FastAPI; round_trip incluye cliente, red y servidor.",
+    "La sincronización usa la canalización y confirma la visibilidad HTTP de la marcación.",
+    "Las muestras sintéticas generan registros/alertas y solo se permiten en una base *_test."
+  ]
+}

@@ -137,6 +137,7 @@ def test_solapamiento_aplica_regla_determinista_y_crea_alerta(sesion):
     sesion.add(segundo)
     sesion.flush()
     resultado = ResolutorDeClase().resolver(sesion, _marcacion(sesion, persona, terminal))
+    sesion.flush()
     alerta = sesion.execute(select(AlertaSistema).where(AlertaSistema.tipo == "horario_ambiguo")).scalar_one()
     assert resultado.estado == EstadoResolucion.AMBIGUA
     assert resultado.horario_id == min(primero.id, segundo.id)
@@ -151,6 +152,7 @@ def test_sin_horario_guarda_marcacion_sesion_y_alerta(sesion):
     assert resultado.estado == EstadoResolucion.SIN_HORARIO
     assert evento.id is not None and evento.procesada
     assert sesion.get(SesionClase, resultado.sesion_clase_id).estado == "sin_horario"
+    sesion.flush()
     assert sesion.execute(select(AlertaSistema).where(AlertaSistema.tipo == "profesor_sin_horario")).scalar_one()
 
 

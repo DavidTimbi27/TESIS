@@ -22,17 +22,17 @@ python scripts/resumir_locust.py --stats docs/resultados_carga/locust_stats.csv 
 
 En el piloto, use HTTPS y un certificado de confianza válido. El token se genera desde la misma DB y debe pertenecer a una cuenta de rol `consulta`.
 
-## Resultados
+## Resultado medido (2026-09-28)
 
-No se inventaron métricas. Esta edición no alcanzó el daemon Docker (`docker_engine` devolvió permiso denegado), así que no pudo correr la rampa contra un stack accesible desde este entorno. Al ejecutar el protocolo, archive CSV e HTML aquí y complete:
+La rampa se ejecuto con el perfil anterior, contra FastAPI/PostgreSQL 16 de desarrollo en Docker Desktop y loopback local. Host: Windows, AMD Ryzen 7 5700X, 31,9 GiB RAM. Se alcanzo el maximo de 200 usuarios; no hubo errores.
 
-| Métrica | Resultado | Unidad |
+| Metrica | Resultado | Unidad |
 |---|---:|---|
-| Solicitudes totales/fallidas | Pendiente de ejecución | conteo |
-| Throughput agregado | Pendiente de ejecución | solicitudes/s |
-| p50 / p95 / p99 | Pendiente de ejecución | ms |
-| Tasa de error | Pendiente de ejecución | % |
-| Máxima concurrencia observada | Pendiente de ejecución | usuarios |
-| Punto de quiebre (regla anterior) | Pendiente de ejecución | tiempo/usuarios |
+| Solicitudes totales/fallidas | 73.109 / 0 | conteo |
+| Throughput agregado | 81,29 | solicitudes/s |
+| p50 / p95 / p99 | 9 / 33 / 66 | ms |
+| Tasa de error | 0 | % |
+| Maxima concurrencia observada | 200 | usuarios |
+| Punto de quiebre | No alcanzado hasta 200 | usuarios |
 
-Registre también commit, fecha, equipo/CPU/memoria, SO, límites del pool PostgreSQL y latencia de red. Sin esos datos las ejecuciones no son comparables ni defendibles como resultado de tesis.
+El punto de quiebre conserva la regla de tres intervalos consecutivos con p95 > 200 ms o errores > 1 %. La prueba fue de solo lectura y no se acerco a terminales fisicos. No extrapolar este resultado a otra maquina, red o al perfil piloto con TLS. Se adjuntan `resultados_carga/locust_stats.csv`, `locust_stats_history.csv` y `reporte_locust.html`; el resumen narrativo y detalle de plataforma estan en `resultados_carga/EJECUCION_2026-09-28.md`.

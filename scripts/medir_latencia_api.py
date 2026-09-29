@@ -7,12 +7,15 @@ import json
 import os
 import random
 import statistics
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def percentil(valores: list[float], porcentaje: float) -> float | None:
