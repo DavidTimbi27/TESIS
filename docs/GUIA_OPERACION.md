@@ -137,3 +137,9 @@ El diagnóstico requiere `pyzk` de `requirements.txt`. Sus llamadas de lectura s
 El perfil repetible, la mezcla de solo lectura, la rampa de 10 a 200 usuarios/15 minutos, la definición de punto de quiebre y los comandos están en [RENDIMIENTO_LOCUST.md](RENDIMIENTO_LOCUST.md). Use la herramienta en `requirements-dev.txt` y el token temporal generado por `scripts/generar_token_carga.py` en una base aislada. Para medición detallada ejecute `python scripts/medir_latencia_api.py`; guarda RTT y `X-API-Time-Ms`. Para sincronización sintética añada `--terminal-id N`: esta opción exige `TEST_DATABASE_URL` que termine en `_test`, inserta registros de prueba y mide hasta que el endpoint los hace visibles. Nunca habilite la opción contra producción ni durante carga del hardware real.
 
 Los informes del entorno actual se encuentran pendientes: no se atribuyen latencias, throughput o cobertura que no se hayan medido contra PostgreSQL operativo.
+
+## Cuentas de demostracion y colores del dashboard
+
+Para revisar localmente se habilitaron las cuentas `limpieza_demo` (`operador`) y `docente_demo` (`consulta`); solicita o conserva las contrasenas entregadas en la conversacion. `operador` tiene permisos mas amplios que una cuenta exclusiva de limpieza. `consulta` puede leer datos de todo el sistema porque aun no hay filtrado por profesor. No usar estas cuentas en produccion.
+
+Las tarjetas del dashboard muestran disponible en verde, ocupada en azul y en limpieza en ambar. Reinicia la imagen tras cambios de React con `docker compose up --build -d`.
