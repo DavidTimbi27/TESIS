@@ -56,7 +56,7 @@ La suite elimina y recrea las tablas de `TEST_DATABASE_URL`; el nombre debe term
 
 Las marcaciones de docentes se asignan a horarios del día y aula local del terminal con 15 minutos de tolerancia predeterminada. Si falta horario, la marcación se guarda, se crea una sesión sin horario y una alerta para revisión. Los bloques ambiguos generan alerta y usan desempate determinista. El resolutor usa `America/Guayaquil`.
 
-React continúa diferido. La propuesta para la siguiente etapa es migrar por módulos: cliente API/autenticación, aulas/limpieza, personas/terminales y horarios/marcaciones/reportes. Mantener las variables de color y tipografía de `static/styles.css` como referencia institucional.
+React es el cliente activo, compilado en `frontend/` y servido desde `frontend/dist`. El esquema de m?dulos, roles y funciones vigentes se describe arriba; los tonos institucionales se mantienen en `frontend/src/estilos.css`.
 
 ## Cliente React (Fase 6)
 
@@ -75,7 +75,7 @@ npm test
 npm run build
 ```
 
-Docker compila el cliente con Node y lo incluye en la imagen de FastAPI. Al estar presente `frontend/dist`, el backend sirve React desde `/`. La carpeta `static/` sigue siendo el frontend anterior, se mantiene intacta como respaldo y no debe borrarse hasta recibir confirmación. Para forzar temporalmente el cliente anterior en una ejecución local, renombra `frontend/dist` fuera del árbol o no ejecutes la compilación; el backend usará `static/` como fallback.
+El cliente legado fue retirado del ?rbol de trabajo despu?s de crear y verificar la etiqueta Git `frontend-legacy-v2.2.0`. Para recuperarlo: `git checkout frontend-legacy-v2.2.0 -- static/`. El servidor no ofrece fallback a `static/`.
 
 React conserva los tonos institucionales azul profundo `#06134f`, azul `#09258f` y verde de acción que se usaban en la interfaz previa. El dashboard recibe marcaciones/alertas por WebSocket y reconecta automáticamente; además consulta el estado cada 15 segundos para reflejar cambios de conexión de terminales que todavía no publican evento WebSocket propio.
 

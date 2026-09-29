@@ -1,4 +1,4 @@
-﻿# Auditoría del repositorio
+# Auditoría del repositorio
 
 **Fecha:** 2026-09-28  
 **Alcance:** archivos de código, configuración y recursos web presentes en la raíz y `static/`. Los PDF, la imagen, el diagrama y el DOCX de referencia se reconocieron como documentación/insumos y no se analizaron página por página porque la auditoría solicitada trata la implementación. No se ejecutaron pruebas ni se modificó código de la aplicación.
@@ -231,7 +231,7 @@ Se incorporaron pruebas de componentes de login, autorización por ruta y dashbo
 - Se documentó la confianza correcta de IP cliente para rate limit (Nginx sobrescribe XFF, Uvicorn confía en la IP fija del proxy) y topología VLAN/ACL con diagrama en `docs/RED_VLAN_ACLS.md`.
 - Se agregó diagnóstico ZKTeco de solo lectura con comprobaciones de conexión, hora, usuarios y marcaciones, más procedimiento de activación/rollback en la guía operativa.
 - Ruff pasa; mypy pasa sobre 25 archivos Python. ESLint, 4 pruebas Vitest y build Vite pasan. La configuración obliga a usar credenciales PostgreSQL de pruebas proporcionadas por entorno y elimina credenciales predeterminadas de `alembic.ini`; los usuarios demo solo se crean en `APP_ENV=development`.
-- Escaneo actual: npm audit reportó cero advisories en 240 dependencias. pip-audit detectó pytest 8.4.2 afectado por PYSEC-2026-1845; se actualizó el requisito y entorno a pytest 9.1.1, dentro del rango corregido (>=9.0.3). Debe repetirse el escaneo de `requirements-dev.txt` completo tras la actualización y fijar un lockfile de despliegue.
+- Escaneo actual: npm audit reporto cero advisories en 240 dependencias. pip-audit detecto pytest 8.4.2 afectado por PYSEC-2026-1845; se actualizo el requisito a pytest >=9.0.3 y el entorno a 9.1.1. El segundo escaneo completo de requirements-dev.txt termino sin vulnerabilidades conocidas. Falta generar un lockfile Python reproducible.
 
 ### Resultados no medidos
 
@@ -248,7 +248,7 @@ No se pudo ejecutar carga/pytest de backend/cobertura ni construir o iniciar con
 
 ### Respaldo del cliente previo
 
-Antes de retirar `static/` se creará una etiqueta Git verificable `frontend-legacy-v2.2.0` que conserva el árbol anterior. El cliente antiguo solo se retirará tras comprobar su contenido en esa etiqueta.
+Se creo la etiqueta Git verificable `frontend-legacy-v2.2.0`; se comprobaron los tres archivos de `static/` en esa etiqueta y despues se retiro el cliente legado del arbol activo.
 
 **Punto de control:** la revisión de Fase 7 está documentada. No se inicia una Fase 8; las mediciones que requieren el stack del usuario quedan explícitamente pendientes.
 
