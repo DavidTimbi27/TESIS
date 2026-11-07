@@ -242,7 +242,8 @@ def _serializar_aula(aula: models.Aula) -> dict[str, Any]:
     return {
         "id": aula.id,
         "nombre": aula.nombre,
-        "estado": aula.estado.value,
+        # La UI y los filtros consumen estados canonicos en minusculas.
+        "estado": aula.estado.value.lower(),
         "ocupante": aula.ocupante_actual.nombre if aula.ocupante_actual else None,
         "facultad": aula.facultad or "Campus Central",
         "piso": aula.piso or "Piso 1",
@@ -344,7 +345,7 @@ def logout(request: Request, response: Response, sesion: Sesion) -> Response:
 
 
 @router.get("/usuarios")
-def listar_usuarios(sesion: Sesion, usuario: Consulta) -> list[dict[str, Any]]:
+def listar_usuarios(sesion: Sesion, usuario: Admin) -> list[dict[str, Any]]:
     """Lista cuentas públicas para administración y consulta autenticada."""
     cuentas = sesion.scalars(
         select(models.UsuarioSistema).options(joinedload(models.UsuarioSistema.rol)).order_by(models.UsuarioSistema.id)
@@ -481,7 +482,7 @@ def listar_personas(sesion: Sesion, usuario: Consulta, pagina: int = 1, tamano: 
 
 
 @router.post("/personas", status_code=201)
-def crear_persona(datos: PersonaEntrada, sesion: Sesion, actor: Operador) -> dict[str, Any]:
+def crear_persona(datos: PersonaEntrada, sesion: Sesion, actor: Admin) -> dict[str, Any]:
     """Registra una persona y guarda evidencia de su creación."""
     persona = models.Persona(**datos.model_dump())
     sesion.add(persona)

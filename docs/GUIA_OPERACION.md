@@ -143,3 +143,9 @@ Los informes del entorno actual se encuentran pendientes: no se atribuyen latenc
 Para revisar localmente se habilitaron las cuentas `limpieza_demo` (`operador`) y `docente_demo` (`consulta`); solicita o conserva las contrasenas entregadas en la conversacion. `operador` tiene permisos mas amplios que una cuenta exclusiva de limpieza. `consulta` puede leer datos de todo el sistema porque aun no hay filtrado por profesor. No usar estas cuentas en produccion.
 
 Las tarjetas del dashboard muestran disponible en verde, ocupada en azul y en limpieza en ambar. Reinicia la imagen tras cambios de React con `docker compose up --build -d`.
+
+### Perfil de consulta y acceso desde celular en desarrollo
+
+El rol `consulta` tiene una interfaz de solo lectura con ocupacion, marcaciones, sesiones/alertas y reportes, ademas de su perfil. No ve Usuarios, Horarios, Personas ni Terminales; esos modulos quedan para admin/operador y Usuarios solo para admin. La API tambien reserva el listado/creacion de cuentas a admin. La consulta sigue viendo informacion global; no hay aislamiento por docente.
+
+Para probar en celular, conecte celular y PC a la misma red Wi-Fi e identifique la IPv4 privada de la PC con `ipconfig`. En PowerShell, desde el proyecto, configure temporalmente `$env:HOST_BIND_IP="IP_DE_LA_PC"` y ejecute `docker compose up --build -d`; luego abra `http://IP_DE_LA_PC:8000` en el celular. El compose queda ligado a localhost por defecto y solo publica en la IP concreta cuando se configura `HOST_BIND_IP`; PostgreSQL siempre permanece en localhost. Si Windows Firewall solicita permiso, permita TCP 8000 solo en la red privada; no configure reenvio de puerto en el router ni exponga este modo de desarrollo a Internet. Si no conecta, confirme que ambos equipos esten en la misma Wi-Fi y que la red no tenga aislamiento de clientes. Para volver al acceso solo desde la PC, cierre esa PowerShell y reinicie Compose sin `HOST_BIND_IP`.

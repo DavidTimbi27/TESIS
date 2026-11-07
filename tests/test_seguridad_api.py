@@ -77,6 +77,21 @@ def test_rol_consulta_no_puede_crear_personas(cuentas):
         json={"nombres": "No", "apellidos": "Autorizado"},
     )
     assert respuesta.status_code == 403
+    listado_usuarios = cliente.get("/api/v1/usuarios", headers={"Authorization": f"Bearer {token}"})
+    assert listado_usuarios.status_code == 403
+
+
+def test_rol_operador_no_puede_crear_personas(cuentas):
+    """La creación de personas está reservada al rol administrador."""
+    ids, _ = cuentas
+    token = generate_jwt(ids["operador"], "operador")
+    cliente = TestClient(app, client=("198.51.100.55", 1234))
+    respuesta = cliente.post(
+        "/api/v1/personas",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"nombres": "No", "apellidos": "Autorizado"},
+    )
+    assert respuesta.status_code == 403
 
 
 def test_login_bloquea_intentos_fallidos_por_direccion(cuentas):

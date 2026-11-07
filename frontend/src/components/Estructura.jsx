@@ -5,9 +5,9 @@ const modulos = [
   { ruta: '/', etiqueta: 'Ocupación', roles: ['admin', 'operador', 'consulta'] },
   { ruta: '/marcaciones', etiqueta: 'Marcaciones', roles: ['admin', 'operador', 'consulta'] },
   { ruta: '/sesiones', etiqueta: 'Sesiones y alertas', roles: ['admin', 'operador', 'consulta'] },
-  { ruta: '/horarios', etiqueta: 'Horarios', roles: ['admin', 'operador', 'consulta'] },
-  { ruta: '/personas', etiqueta: 'Personas', roles: ['admin', 'operador', 'consulta'] },
-  { ruta: '/terminales', etiqueta: 'Terminales', roles: ['admin', 'operador', 'consulta'] },
+  { ruta: '/horarios', etiqueta: 'Horarios', roles: ['admin', 'operador'] },
+  { ruta: '/personas', etiqueta: 'Personas', roles: ['admin', 'operador'] },
+  { ruta: '/terminales', etiqueta: 'Terminales', roles: ['admin', 'operador'] },
   { ruta: '/usuarios', etiqueta: 'Usuarios', roles: ['admin'] },
   { ruta: '/reportes', etiqueta: 'Reportes', roles: ['admin', 'operador', 'consulta'] },
 ];

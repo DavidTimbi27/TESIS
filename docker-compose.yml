@@ -25,7 +25,7 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET en .env antes de iniciar la API}
     ports:
-      - "127.0.0.1:8000:8000"
+      - "${HOST_BIND_IP:-127.0.0.1}:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy

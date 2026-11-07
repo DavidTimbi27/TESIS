@@ -261,3 +261,11 @@ Se creo la etiqueta Git verificable `frontend-legacy-v2.2.0`; se comprobaron los
 Se crearon en la base `gateway` dos cuentas de desarrollo para revisar pantallas. `limpieza_demo` utiliza el rol real `operador`, que permite iniciar/finalizar limpieza, pero tambien habilita otras operaciones. `docente_demo` utiliza el rol real `consulta` y tiene lectura de los datos del sistema; no existe aislamiento de datos por profesor. Las contrasenas se entregaron en la conversacion, se guardan con bcrypt y no se incluyen en el repositorio. No usar estas cuentas fuera de desarrollo.
 
 En el dashboard React, el estado disponible se indica en verde institucional, ocupado en azul institucional y en limpieza en ambar, tanto en la franja lateral de la tarjeta como en la zona de estado. ESLint, las cuatro pruebas Vitest y el build pasaron; la imagen Docker fue reconstruida, esta saludable y sirve el CSS actualizado.
+
+### Correccion del filtro y colores por estado
+
+En la verificacion visual se encontro un desajuste del contrato: PostgreSQL/AulaState almacena valores en mayusculas, pero Dashboard compara y representa `disponible`, `ocupada` y `en_limpieza` en minusculas. La serializacion de aulas en `/api/v1` ahora normaliza el valor a minusculas para dashboard, CRUD y eventos relacionados. Se agrego una prueba unitaria del contrato. La API Docker reconstruida quedo saludable y una consulta autenticada de `/api/v1/ocupacion` devolvio 3 aulas por cada uno de los tres estados canonicos. Pruebas Vitest (4) y build Vite pasaron. La ejecucion de pytest local no fue posible porque esta sesion no tiene definida `TEST_DATABASE_URL`; queda ejecutar la prueba backend con la base PostgreSQL dedicada `*_test`.
+
+### Restriccion de altas de personas
+
+La creacion de registros del directorio queda reservada al rol admin tanto en la API como en el formulario React. Los roles operador y consulta conservan la lectura; operador mantiene las acciones de limpieza. Se agrego una prueba de seguridad que exige HTTP 403 al operador al intentar el alta. Pendiente ejecutar pytest contra PostgreSQL dedicado en un entorno con TEST_DATABASE_URL.

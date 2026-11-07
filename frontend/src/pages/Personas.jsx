@@ -4,10 +4,10 @@ import { useAuth } from '../auth/AuthContext';
 import { Cargando, ErrorPanel, Vacio } from '../components/Estados';
 import { useCarga } from '../hooks/useCarga';
 
-/** Consulta personas y permite crear registros docentes u operativos. */
+/** Consulta el directorio; solo administración puede agregar personas. */
 export function Personas() {
   const { usuario } = useAuth();
-  const puedeCrear = ['admin', 'operador'].includes(usuario?.rol);
+  const puedeCrear = usuario?.rol === 'admin';
   const [pagina, setPagina] = useState(1);
   const [mensaje, setMensaje] = useState('');
   const cargar = useCallback(() => solicitud(`/api/v1/personas?pagina=${pagina}&tamano=50`), [pagina]);

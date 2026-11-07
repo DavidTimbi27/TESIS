@@ -27,9 +27,11 @@ function Aplicacion() {
           <Route index element={<Dashboard />} />
           <Route path="marcaciones" element={<Marcaciones />} />
           <Route path="sesiones" element={<Sesiones />} />
-          <Route path="horarios" element={<Horarios />} />
-          <Route path="personas" element={<Personas />} />
-          <Route path="terminales" element={<Terminales />} />
+          <Route element={<RutaProtegida roles={['admin', 'operador']} />}>
+            <Route path="horarios" element={<Horarios />} />
+            <Route path="personas" element={<Personas />} />
+            <Route path="terminales" element={<Terminales />} />
+          </Route>
           <Route element={<RutaProtegida roles={['admin']} />}><Route path="usuarios" element={<Usuarios />} /></Route>
           <Route path="reportes" element={<Reportes />} />
           <Route path="perfil" element={<Perfil />} />
