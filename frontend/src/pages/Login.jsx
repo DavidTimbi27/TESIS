@@ -18,7 +18,10 @@ export function Login() {
     finally { setEnviando(false); }
   }
   return <main className="pagina-login"><section className="tarjeta-login" aria-labelledby="titulo-login">
-    <div className="marca-login"><span className="marca-sello">UC</span><span>UNIVERSIDAD DE CUENCA<small>GESTIÓN DE AULAS</small></span></div>
+    <div className="marca-login">
+      <img src="/assets/ucuenca-logo-horizontal.png" alt="Universidad de Cuenca" />
+    </div>
+    {ubicacion.state?.aviso && <p className="mensaje-info" role="status">{ubicacion.state.aviso}</p>}
     <h1 id="titulo-login">Bienvenido</h1><p>Ingrese sus credenciales institucionales para continuar.</p>
     <form onSubmit={enviar}>
       <label htmlFor="username">Usuario</label><input id="username" name="username" autoComplete="username" required minLength="3" />

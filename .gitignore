@@ -19,3 +19,4 @@ deploy/tls/*.key
 *.docx
 *.jpg
 *.png
+!frontend/public/assets/ucuenca-logo-horizontal.png

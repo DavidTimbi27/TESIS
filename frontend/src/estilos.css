@@ -9,3 +9,21 @@
 .tarjeta-aula.tarjeta-estado-disponible{border-left-color:var(--verde);background:#f8fdf9}
 .tarjeta-aula.tarjeta-estado-ocupada{border-left-color:var(--azul);background:#f2f5ff}
 .tarjeta-aula.tarjeta-estado-en_limpieza{border-left-color:var(--naranja);background:#fff9eb}
+:root{background:#DFE3EB;--azul-profundo:#001781;--azul:#001781;--borde:#DFE3EB;--verde:#77BC1F;--verde-oscuro:#026937;--naranja:#CD9700;--rojo:#D2070F;--crema:#F3E4B2;--tierra:#A26A37;--marron:#6A412F;--lila:#8C84D6;--sombra:0 10px 30px #0017810b}
+.marca{flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:5px;padding:8px}
+.marca img,.marca-login img{display:block;width:100%;height:auto}
+.marca-subtitulo{padding-top:7px;color:var(--azul);text-align:center;font-size:9px;font-weight:700;letter-spacing:1.3px}
+.marca-login{justify-content:center}
+.pagina-login{background:linear-gradient(135deg,#001781,#23399a)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.boton-secundario{background:var(--borde);color:var(--azul)}
+.estado-disponible{background:#EAF3DB;color:var(--verde-oscuro)}
+.estado-en_limpieza,.estado-advertencia{background:var(--crema);color:var(--marron)}
+.estado-alerta{background:#FFedef;color:var(--rojo)}
+.ocupacion-aula.estado-disponible{background:var(--verde-oscuro)}
+.ocupacion-aula.estado-en_limpieza{background:var(--naranja);color:#1d2638}
+.panel-formulario{border-color:var(--lila)}
+.tarjeta-aula.tarjeta-estado-disponible{background:#F8FBEF}
+.tarjeta-aula.tarjeta-estado-en_limpieza{background:#FFFAF0}
+.sobrelinea{color:var(--tierra)}
+.ocupacion-aula.estado-en_limpieza span{opacity:1}

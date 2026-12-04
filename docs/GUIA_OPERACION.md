@@ -77,7 +77,7 @@ npm run build
 
 El cliente legado fue retirado del ?rbol de trabajo despu?s de crear y verificar la etiqueta Git `frontend-legacy-v2.2.0`. Para recuperarlo: `git checkout frontend-legacy-v2.2.0 -- static/`. El servidor no ofrece fallback a `static/`.
 
-React conserva los tonos institucionales azul profundo `#06134f`, azul `#09258f` y verde de acción que se usaban en la interfaz previa. El dashboard recibe marcaciones/alertas por WebSocket y reconecta automáticamente; además consulta el estado cada 15 segundos para reflejar cambios de conexión de terminales que todavía no publican evento WebSocket propio.
+React usa el azul Blue Reflex `#001781` y el rojo `#D2070F`, junto con colores secundarios de la referencia institucional: gris azulado `#DFE3EB`, verde `#77BC1F`/`#026937`, dorado `#CD9700`, crema `#F3E4B2`, tierra `#A26A37`, marrón `#6A412F` y lila `#8C84D6`. Los tonos claros se reservan para fondos y los oscuros para texto para conservar legibilidad; el logotipo horizontal se muestra en login y navegación. El dashboard recibe marcaciones/alertas por WebSocket y reconecta automáticamente; además consulta el estado cada 15 segundos para reflejar cambios de conexión de terminales que todavía no publican evento WebSocket propio.
 
 Roles visibles: todos los roles consultan aulas, marcaciones, sesiones, horarios, personas y terminales; admin y operador pueden gestionar horarios y personas; solo admin puede dar de alta terminales. La API verifica además los permisos en servidor. Las pantallas muestran estados de carga, vacío y error.
 

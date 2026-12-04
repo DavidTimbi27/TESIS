@@ -3,8 +3,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Login } from '../pages/Login';
 
-const mocks = vi.hoisted(() => ({ login: vi.fn(), usuario: null }));
-vi.mock('../auth/AuthContext', () => ({ useAuth: () => ({ usuario: mocks.usuario, login: mocks.login }) }));
+const mocks = vi.hoisted(() => ({ login: vi.fn(), logout: vi.fn(), usuario: null }));
+vi.mock('../auth/AuthContext', () => ({ useAuth: () => ({ usuario: mocks.usuario, login: mocks.login, logout: mocks.logout }) }));
 
 describe('acceso', () => {
   beforeEach(() => { mocks.login.mockReset(); mocks.usuario = null; });

@@ -16,10 +16,22 @@ const modulos = [
 export function Estructura() {
   const { usuario, logout } = useAuth();
   const navegar = useNavigate();
-  async function salir() { await logout(); navegar('/login', { replace: true }); }
+  async function salir() {
+    let aviso;
+    try { await logout(); }
+    catch (error) {
+      const detalle = error instanceof Error ? error.message : 'Error desconocido';
+      aviso = `La sesión se cerró en este navegador, pero el servidor no confirmó el cierre: ${detalle}`;
+    } finally {
+      navegar('/login', { replace: true, state: aviso ? { aviso } : null });
+    }
+  }
   return <div className="aplicacion">
     <aside className="barra-lateral" aria-label="Navegación principal">
-      <a className="marca" href="/" aria-label="Universidad de Cuenca, inicio"><span className="marca-sello">UC</span><span>UNIVERSIDAD DE CUENCA<small>GESTIÓN DE AULAS</small></span></a>
+      <a className="marca" href="/" aria-label="Universidad de Cuenca, inicio">
+        <img src="/assets/ucuenca-logo-horizontal.png" alt="Universidad de Cuenca" />
+        <span className="marca-subtitulo">GESTIÓN DE AULAS</span>
+      </a>
       <nav>{modulos.filter(modulo => modulo.roles.includes(usuario?.rol)).map(modulo => <NavLink end={modulo.ruta === '/'} key={modulo.ruta} to={modulo.ruta}>{modulo.etiqueta}</NavLink>)}</nav>
       <button className="salir" onClick={salir}>Cerrar sesión</button>
     </aside>

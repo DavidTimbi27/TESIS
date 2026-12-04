@@ -22,7 +22,10 @@ export function ProveedorAuth({ children }) {
     const cuenta = await iniciarSesion(nombre, clave);
     setUsuario(cuenta);
   }, []);
-  const logout = useCallback(async () => { await salirApi(); setUsuario(null); }, []);
+  const logout = useCallback(async () => {
+    try { await salirApi(); }
+    finally { setUsuario(null); }
+  }, []);
   const valor = useMemo(() => ({ usuario, cargando, errorInicial, login, logout, establecerUsuario: setUsuario }), [usuario, cargando, errorInicial, login, logout]);
   return <ContextoAuth.Provider value={valor}>{children}</ContextoAuth.Provider>;
 }
