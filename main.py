@@ -22,6 +22,7 @@ import models
 from auth import decode_jwt, generate_jwt, validar_configuracion_jwt
 from gateway.base_datos import SessionLocal
 from gateway.dispositivos import DispositivoFactory
+from gateway.semilla import cargar_horarios_piso3
 from gateway.servicios.lector import GestorLectores, LectorTerminal
 from gateway.servicios.pipeline import PipelineMarcaciones
 from gateway.servicios.resolutor_clase import ResolutorDeClase
@@ -108,7 +109,15 @@ ROOM_DETAILS: dict[int, dict[str, Any]] = {
     201: {"facultad": "Ciencias Químicas", "piso": "Piso 2", "capacidad": 35, "materia": "Orgánica I"},
     205: {"facultad": "Facultad de Medicina", "piso": "Piso 2", "capacidad": 50, "materia": ""},
     208: {"facultad": "Facultad de Medicina", "piso": "Piso 2", "capacidad": 38, "materia": ""},
-    301: {"facultad": "Facultad de Medicina", "piso": "Piso 3", "capacidad": 45, "materia": "Anatomía"},
+    301: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    302: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    303: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    304: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 50, "materia": ""},
+    305: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 36, "materia": ""},
+    306: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    307: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    308: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
+    309: {"facultad": "Facultad de Ingeniería", "piso": "Piso 3", "capacidad": 30, "materia": ""},
 }
 
 
@@ -148,9 +157,17 @@ def seed_data() -> None:
             201: models.AulaState.OCUPADA,
             205: models.AulaState.EN_LIMPIEZA,
             208: models.AulaState.DISPONIBLE,
-            301: models.AulaState.OCUPADA,
+            301: models.AulaState.DISPONIBLE,
+            302: models.AulaState.DISPONIBLE,
+            303: models.AulaState.DISPONIBLE,
+            304: models.AulaState.DISPONIBLE,
+            305: models.AulaState.DISPONIBLE,
+            306: models.AulaState.DISPONIBLE,
+            307: models.AulaState.DISPONIBLE,
+            308: models.AulaState.DISPONIBLE,
+            309: models.AulaState.DISPONIBLE,
         }
-        occupants = {102: 1045, 201: 1047, 301: 1046}
+        occupants = {102: 1045, 201: 1047}
         for room_id, state in states.items():
             room = session.get(models.Aula, room_id)
             if not room:
@@ -210,6 +227,8 @@ def startup() -> None:
     """Carga semilla únicamente en desarrollo e inicia lectores reales configurados."""
     validar_configuracion_jwt()
     seed_data()
+    if os.getenv("APP_ENV", "production").lower() == "development":
+        cargar_horarios_piso3()
     session = models.SessionLocal()
     try:
         terminals = session.query(models.Terminal).all()

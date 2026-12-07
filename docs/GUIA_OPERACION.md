@@ -10,6 +10,8 @@ La imagen aplica Alembic antes de iniciar FastAPI. Para un desarrollo local, ins
 
 Carga los ejemplos de aula, docente, materia, horario y terminal con `python -m gateway.semilla`. Los comandos requieren esquema migrado:
 
+En `APP_ENV=development`, el arranque de FastAPI también carga de forma idempotente `datos/horarios_piso3_bloqueB.csv`: crea/actualiza las aulas 301–309, conserva las demás aulas y registra sus 42 bloques. Las aulas sin capacidad indicada usan el valor de presentación predeterminado. Los horarios se agrupan bajo el periodo provisional `2026-2 provisional - Bloque B piso 3` (1 de septiembre de 2026 a 28 de febrero de 2027); confirma o ajusta esas fechas cuando se conozca el periodo académico real. Los docentes vacíos del CSV se muestran como “Docente sin asignar”.
+
 ```powershell
 python -m gateway.simulador crear-terminal --nombre "Terminal Aula 101" --ip 127.0.0.1 --aula "Aula 101"
 python -m gateway.simulador enrolar --terminal "Terminal Aula 101" --user-id 1045 --nombre "Juan Pérez"

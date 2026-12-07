@@ -1,0 +1,7 @@
+ .gitignore                       |   1 [32m+[m
+ crear_usuarios_demo.py           |  50 [32m++++++++++++++++++++[m
+ datos/horarios_piso3_bloqueB.csv |  43 [32m+++++++++++++++++[m
+ docs/GUIA_OPERACION.md           |   2 [32m+[m
+ gateway/semilla.py               | 224 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ main.py                          |  25 [32m++++++++[m[31m--[m
+ 6 files changed, 341 insertions(+), 4 deletions(-)

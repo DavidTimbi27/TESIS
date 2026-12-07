@@ -1,0 +1,43 @@
+carrera,ciclo,paralelo,dia,dia_numero,hora_inicio,hora_fin,aula,bloque,piso,capacidad,materia,tipo_actividad,docente,pagina_pdf
+Computación,2,2,Lunes,1,07:00,09:00,3-01,B,3,,COMP - Teoría de la Computación - ACD,ACD,Comp - Concurso 1,5
+Computación,8,1,Lunes,1,07:00,09:00,3-05,B,3,36,COMP - COMP 5 (CD): Almacén y Minería de Datos,,Saquicela Víctor,12
+Computación,8,1,Lunes,1,09:00,11:00,3-01,B,3,,COMP - COMP 5 (IS): Diseño y Arquitectura de Software - ACD,ACD,Zúñiga Miguel Ángel,12
+Computación,8,1,Lunes,1,09:00,11:00,3-02,B,3,,COMP - COMP 4 (CD): Redes Neuronales,,Veintimilla Jaime,12
+Computación,9,1,Lunes,1,09:00,11:00,3-06,B,3,,COMP - Emprendimiento e Innovación,,Cárdenas Miguel,13
+Computación,9,1,Lunes,1,11:00,13:00,3-01,B,3,,COMP - COMP 6 (IS): Calidad de SW,,Cedillo Priscila,13
+Computación,9,1,Lunes,1,11:00,13:00,3-02,B,3,,COMP - COMP 6 (CD): Ciencia de los Datos,,Maldonado Jorge,13
+Computación,7,1,Lunes,1,15:00,17:00,3-02,B,3,,COMP - COMP 2 (IS): Verificacion y Validacion de SW,,Comp - Concurso 1,11
+Computación,9,1,Martes,2,07:00,09:00,3-01,B,3,,COMP - Resp. Prof. Norm. Cc,,Sigüenza Lorena,13
+Computación,10,1,Martes,2,07:00,09:00,3-02,B,3,,COMP - COMP 8 (CD): SEMANTIC WEB - ACD,ACD,,14
+Computación,10,1,Martes,2,09:00,11:00,3-01,B,3,,COMP - COMP 7 (CD): UNCERTAIN REASONING - APE/A,APE/A,,14
+Computación,8,1,Martes,2,09:00,11:00,3-02,B,3,,COMP - COMP 4 (CD): Redes Neuronales,,Veintimilla Jaime,12
+Computación,10,1,Martes,2,11:00,13:00,3-01,B,3,,COMP - COMP 8 (IS): GEOINFORMATICS - ACD,ACD,,14
+Computación,6,1,Martes,2,11:00,13:00,3-02,B,3,,COMP - COMP 1 (CD): Aprendizaje de Máquina - ACD,ACD,Auquilla Andrés,10
+Computación,4,1,Miércoles,3,07:00,09:00,3-01,B,3,,COMP - Análisis y Diseño de Software - ACD,ACD,Ponce Diego,8
+Computación,8,1,Miércoles,3,07:00,09:00,3-02,B,3,,COMP - Sistemas Distribuídos - ACD,ACD,Alvear Oscar,12
+Computación,6,1,Miércoles,3,07:00,09:00,3-05,B,3,36,COMP - Inteligencia Artificial - ACD,ACD,Saquicela Víctor,10
+Computación,10,1,Miércoles,3,09:00,11:00,3-01,B,3,,COMP - COMP 7 (IS): NEW PROGRAMMING PARADIGMS - APE/A,APE/A,,14
+Computación,7,1,Miércoles,3,09:00,11:00,3-02,B,3,,COMP - Seguridad Informática - ACD,ACD,Ponce Diego,11
+Computación,7,1,Miércoles,3,11:00,13:00,3-01,B,3,,COMP - COMP 3 (IS): Ingeniería de Requerimientos,,Nuñez Ana,11
+Computación,9,1,Jueves,4,07:00,09:00,3-01,B,3,,COMP - Resp. Prof. Norm. Cc,,Sigüenza Lorena,13
+Computación,7,1,Jueves,4,07:00,09:00,3-02,B,3,,COMP - Seguridad Informática - APE/A,APE/A,Ponce Diego,11
+Computación,8,1,Jueves,4,07:00,09:00,3-05,B,3,36,COMP - COMP 5 (CD): Almacén y Minería de Datos,,Saquicela Víctor,12
+Computación,8,1,Jueves,4,09:00,11:00,3-01,B,3,,COMP - Sistemas Distribuídos - ACD,ACD,Alvear Oscar,12
+Computación,7,1,Jueves,4,09:00,11:00,3-02,B,3,,COMP - COMP 3 (IS): Ingeniería de Requerimientos,,Nuñez Ana,11
+Computación,10,1,Jueves,4,11:00,13:00,3-01,B,3,,COMP - COMP 7 (IS): NEW PROGRAMMING PARADIGMS ACD,ACD,,14
+Computación,8,1,Jueves,4,11:00,13:00,3-02,B,3,,COMP - COMP 4 (IS): Tecnologías para la Educación,,Mejía Magali,12
+Computación,6,1,Jueves,4,11:00,13:00,3-04,B,3,50,COMP - Ingeniería del Software - ACD,ACD,Zúñiga Miguel Ángel,10
+Computación,4,1,Viernes,5,07:00,09:00,3-01,B,3,,COMP - Análisis y Diseño de Software - APE/A,APE/A,Ponce Diego,8
+Computación,10,1,Viernes,5,07:00,09:00,3-02,B,3,,COMP - COMP 7 (CD): UNCERTAIN REASONING,,,14
+Computación,6,1,Viernes,5,07:00,09:00,3-05,B,3,36,COMP - Inteligencia Artificial - ACD,ACD,Saquicela Víctor,10
+Computación,8,1,Viernes,5,11:00,13:00,3-01,B,3,,COMP - COMP 5 (IS): Diseño y Arquitectura de Software - ACD,ACD,Zúñiga Miguel Ángel,12
+Computación,9,1,Viernes,5,11:00,13:00,3-02,B,3,,COMP - COMP 6 (IS): Calidad de SW,,Cedillo Priscila,13
+Electricidad,5,1,Jueves,4,09:00,11:00,3-07,B,3,,ELEC - Seguridad Industrial - ACD,ACD,Barragán Antonio,6
+Electricidad,7,1,Viernes,5,07:00,09:00,3-07,B,3,,ELEC - Metodología de la Investigación - ACD,ACD,,9
+Telecomunicaciones,1,1,Lunes,1,07:00,09:00,3-04,B,3,50,TELEC - Algebra Lineal - ACD,ACD,Cabrera Viviana,1
+Telecomunicaciones,7,1,Lunes,1,09:00,11:00,3-04,B,3,50,TELEC - Teoría de Antenas y Propagación - APE/A,APE/A,Telec. Concurso 3 Telec. Concurso 3,10
+Telecomunicaciones,1,1,Miércoles,3,09:00,11:00,3-04,B,3,50,TELEC - Algebra Lineal - APE/A,APE/A,Cabrera Viviana,1
+Telecomunicaciones,10,1,Miércoles,3,11:00,13:00,3-02,B,3,,TELEC - Regulación de las Telecomunicaciones - APE/A,APE/A,Ochoa Edgar,13
+Telecomunicaciones,1,1,Jueves,4,09:00,11:00,3-04,B,3,50,TELEC - Matemáticas Discretas - ACD,ACD,Maldonado Jorge,1
+Telecomunicaciones,1,1,Viernes,5,11:00,12:00,3-04,B,3,50,TELEC - Algebra Lineal - APE/A,APE/A,,1
+Telecomunicaciones,1,1,Viernes,5,12:00,13:00,3-04,B,3,50,TELEC - Algebra Lineal - ACD,ACD,,1
